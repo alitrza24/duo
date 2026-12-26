@@ -1,0 +1,71 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Vazirmatn', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: light;
+  --bg: #faf6f1;
+  --surface: #fffdf9;
+  --surface-soft: #f3ebe4;
+  --text: #493b38;
+  --text-muted: #8d7c76;
+  --border: #eadfd7;
+  --accent: #b97867;
+  --accent-soft: #f3e1dc;
+  --rose: #dfaeb0;
+  --shadow: 0 8px 30px rgba(90, 60, 50, 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #211b1b;
+    --surface: #2d2424;
+    --surface-soft: #382c2b;
+    --text: #f4e9e3;
+    --text-muted: #b9a49c;
+    --border: #493938;
+    --accent: #d18f7d;
+    --accent-soft: #49302e;
+    --rose: #bd858b;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
