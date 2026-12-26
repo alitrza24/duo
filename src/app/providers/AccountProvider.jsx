@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useContext,
@@ -11,7 +12,7 @@ import { getAccountState } from '../../services/account/accountService.js'
 const AccountContext = createContext(null)
 
 export function AccountProvider({ children }) {
-  const { user, session, isLoading: isAuthLoading } = useAuth()
+  const { user, isLoading: isAuthLoading } = useAuth()
 
   const [accountStatus, setAccountStatus] = useState(null)
   const [connectionStatus, setConnectionStatus] = useState(null)
@@ -27,7 +28,7 @@ export function AccountProvider({ children }) {
         return
       }
 
-      if (!user || !session?.access_token) {
+      if (!user) {
         setAccountStatus(null)
         setConnectionStatus(null)
         setAccountError(null)
@@ -39,11 +40,11 @@ export function AccountProvider({ children }) {
       setAccountError(null)
 
       try {
-        const data = await getAccountState(session.access_token)
+        const data = await getAccountState()
 
         if (isMounted) {
           setAccountStatus(data.accountStatus)
-          setConnectionStatus(data.connectionStatus)
+          setConnectionStatus(null)
         }
       } catch (error) {
         if (isMounted) {
@@ -63,7 +64,7 @@ export function AccountProvider({ children }) {
     return () => {
       isMounted = false
     }
-  }, [user, session, isAuthLoading])
+  }, [user, isAuthLoading])
 
   const value = {
     accountStatus,
