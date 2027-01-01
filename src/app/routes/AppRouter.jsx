@@ -1,5 +1,5 @@
 import {
-  BrowserRouter,
+  HashRouter,
   Navigate,
   Route,
   Routes,
@@ -20,12 +20,15 @@ import RegisterPage from '../../features/auth/RegisterPage.jsx'
 import LoginPage from '../../features/auth/LoginPage.jsx'
 import ForgotPasswordPage from '../../features/auth/ForgotPasswordPage.jsx'
 import ResetPasswordPage from '../../features/auth/ResetPasswordPage.jsx'
+import InvitePage from '../../features/invitations/InvitePage.jsx'
 
 function AppRouter() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route path={ROUTES.WELCOME} element={<WelcomePage />} />
+
+        <Route path={ROUTES.INVITE} element={<InvitePage />} />
 
         <Route element={<AppLayout />}>
           <Route path={ROUTES.HOME} element={<HomePage />} />
@@ -50,7 +53,7 @@ function AppRouter() {
 
         <Route path="*" element={<Navigate to={ROUTES.WELCOME} replace />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 

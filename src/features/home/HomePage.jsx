@@ -3,6 +3,7 @@ import { getDaysTogether } from '../../utils/date.js'
 
 function HomePage() {
   const {
+    accountStatus,
     setActivePage,
     spaceCoverImage,
     spaceDate,
@@ -21,6 +22,7 @@ function HomePage() {
       <button
         className="duo-card duo-card-button"
         onClick={() => setActivePage('space')}
+        disabled={accountStatus === 'no_partner'}
       >
         {spaceCoverImage && (
           <img
@@ -55,6 +57,7 @@ function HomePage() {
           <button
             className="action-card"
             onClick={() => setActivePage('games')}
+            disabled={accountStatus === 'no_partner'}
           >
             <span className="action-icon">🎮</span>
             <strong>بازی دونفره</strong>
@@ -64,6 +67,7 @@ function HomePage() {
           <button
             className="action-card"
             onClick={() => setActivePage('watch')}
+            disabled={accountStatus === 'no_partner'}
           >
             <span className="action-icon">🎬</span>
             <strong>با هم تماشا کنیم</strong>
@@ -73,6 +77,7 @@ function HomePage() {
           <button
             className="action-card"
             onClick={() => setActivePage('memories')}
+            disabled={accountStatus === 'no_partner'}
           >
             <span className="action-icon">📸</span>
             <strong>خاطرات ما</strong>
@@ -82,6 +87,7 @@ function HomePage() {
           <button
             className="action-card"
             onClick={() => setActivePage('chat')}
+            disabled={accountStatus === 'no_partner'}
           >
             <span className="action-icon">💬</span>
             <strong>گفت‌وگو</strong>

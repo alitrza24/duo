@@ -1,17 +1,17 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-
+import { Link, useLocation } from 'react-router-dom'
 import { ROUTES } from '../../app/routes/routePaths.js'
 import { signUp } from '../../services/auth/session.js'
 import { getErrorMessage } from '../../services/api/errors.js'
 
 function RegisterPage() {
+  const location = useLocation()
+  const returnTo = location.state?.from || ROUTES.HOME
   const [displayName, setDisplayName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [acceptedTerms, setAcceptedTerms] = useState(false)
-
   const [isLoading, setIsLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
@@ -61,6 +61,17 @@ function RegisterPage() {
             <p>
               بعد از تأیید ایمیل می‌تونی فرایند راه‌اندازی DUO رو ادامه بدی.
             </p>
+            <p>
+              بعد از تأیید ایمیل، وارد حساب شو و به دعوت‌نامه برگرد.
+            </p>
+
+            <Link
+              to={ROUTES.LOGIN}
+              state={{ from: returnTo }}
+              className="landing-primary-button"
+            >
+              ورود به حساب
+            </Link>
           </div>
         </section>
       </main>

@@ -1,3 +1,4 @@
+
 import { useOutletContext } from 'react-router-dom'
 import { getDaysTogether } from '../../utils/date.js'
 
@@ -16,7 +17,21 @@ function SharedSpacePage() {
     setSpaceDescription,
     setSpaceDate,
     setSpaceCoverImage,
+    saveSharedSpace,
+    isSaving,
+    error,
   } = useOutletContext()
+
+  async function handleSave(event) {
+    event.preventDefault()
+
+    try {
+      await saveSharedSpace()
+      setIsEditingSpace(false)
+    } catch {
+      // خطا از طریق error در رابط نمایش داده می‌شود.
+    }
+  }
 
   return (
     <>
@@ -99,6 +114,7 @@ function SharedSpacePage() {
 
           <button
             className="memory-edit"
+            type="button"
             onClick={() => setIsEditingSpace(!isEditingSpace)}
           >
             {isEditingSpace ? 'بستن ویرایش' : 'ویرایش ✏️'}
@@ -106,13 +122,7 @@ function SharedSpacePage() {
         </div>
 
         {isEditingSpace && (
-          <form
-            className="memory-form"
-            onSubmit={(event) => {
-              event.preventDefault()
-              setIsEditingSpace(false)
-            }}
-          >
+          <form className="memory-form" onSubmit={handleSave}>
             <label htmlFor="space-name">نام فضای مشترک</label>
             <input
               id="space-name"
@@ -137,13 +147,12 @@ function SharedSpacePage() {
             />
 
             <label htmlFor="space-cover-image">تصویر جلد</label>
-
             <input
               id="space-cover-image"
               type="file"
               accept="image/*"
               onChange={(event) => {
-                const file = event.target.files[0]
+                const file = event.target.files?.[0]
 
                 if (file) {
                   setSpaceCoverImage(URL.createObjectURL(file))
@@ -151,8 +160,18 @@ function SharedSpacePage() {
               }}
             />
 
-            <button type="submit" className="memory-submit">
-              ذخیره تغییرات ♡
+            {error && (
+              <p role="alert" className="form-error">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="memory-submit"
+              disabled={isSaving}
+            >
+              {isSaving ? 'در حال ذخیره...' : 'ذخیره تغییرات ♡'}
             </button>
           </form>
         )}

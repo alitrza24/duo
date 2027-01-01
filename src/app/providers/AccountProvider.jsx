@@ -15,9 +15,30 @@ export function AccountProvider({ children }) {
   const { user, isLoading: isAuthLoading } = useAuth()
 
   const [accountStatus, setAccountStatus] = useState(null)
+  const [coupleId, setCoupleId] = useState(null)
   const [connectionStatus, setConnectionStatus] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
   const [accountError, setAccountError] = useState(null)
+
+  async function refreshAccountState() {
+    setIsLoading(true)
+    setAccountError(null)
+
+    try {
+      const data = await getAccountState()
+
+      setAccountStatus(data.accountStatus)
+      setCoupleId(data.coupleId)
+      setConnectionStatus(null)
+
+      return data
+    } catch (error) {
+      setAccountError(error)
+      throw error
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   useEffect(() => {
     let isMounted = true
@@ -30,6 +51,7 @@ export function AccountProvider({ children }) {
 
       if (!user) {
         setAccountStatus(null)
+        setCoupleId(null)
         setConnectionStatus(null)
         setAccountError(null)
         setIsLoading(false)
@@ -44,12 +66,14 @@ export function AccountProvider({ children }) {
 
         if (isMounted) {
           setAccountStatus(data.accountStatus)
+          setCoupleId(data.coupleId)
           setConnectionStatus(null)
         }
       } catch (error) {
         if (isMounted) {
           setAccountError(error)
           setAccountStatus(null)
+          setCoupleId(null)
           setConnectionStatus(null)
         }
       } finally {
@@ -69,10 +93,13 @@ export function AccountProvider({ children }) {
   const value = {
     accountStatus,
     setAccountStatus,
+    coupleId,
+    setCoupleId,
     connectionStatus,
     setConnectionStatus,
     isLoading: isLoading || isAuthLoading,
     accountError,
+    refreshAccountState,
   }
 
   return (
