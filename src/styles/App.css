@@ -1377,3 +1377,75 @@ border-bottom: 1px solid rgba(120, 85, 75, 0.12);
     border-radius: 24px;
   }
 }
+
+
+/* Home invitation card */
+
+.invite-home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 38px 28px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      var(--accent-soft),
+      transparent 65%
+    ),
+    var(--surface);
+}
+
+.invite-home-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 46px;
+  line-height: 1;
+}
+
+.invite-home-card h2 {
+  margin-bottom: 12px;
+}
+
+.invite-home-card p {
+  max-width: 440px;
+  line-height: 2;
+}
+
+.invite-home-button {
+  width: 100%;
+  max-width: 280px;
+  margin-top: 26px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.invite-home-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.invite-home-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .invite-home-card {
+    padding: 30px 20px;
+  }
+
+  .invite-home-icon {
+    width: 66px;
+    height: 66px;
+    font-size: 40px;
+  }
+}

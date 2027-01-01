@@ -1,3 +1,4 @@
+
 import { useOutletContext } from 'react-router-dom'
 import { getDaysTogether } from '../../utils/date.js'
 
@@ -12,6 +13,36 @@ function HomePage() {
     memories,
   } = useOutletContext()
 
+  if (accountStatus === 'no_partner') {
+    return (
+      <>
+        <section className="welcome-section">
+          <h1>سلام، خوش اومدی 🌱</h1>
+          <p>برای ساختن دنیای دونفره‌ات، از اینجا شروع کن.</p>
+        </section>
+
+        <section className="duo-card invite-home-card">
+          <div className="invite-home-icon">♡</div>
+
+          <h2>یه نفر رو به دنیای DUO دعوت کن!</h2>
+
+          <p>
+            با دعوت از پارتنرت، فضای مشترکتون رو بسازید،
+            خاطراتتون رو ثبت کنید و لحظه‌های دونفره داشته باشید.
+          </p>
+
+          <button
+            className="memory-submit invite-home-button"
+            type="button"
+            onClick={() => setActivePage('invite')}
+          >
+            دعوت از پارتنر ♡
+          </button>
+        </section>
+      </>
+    )
+  }
+
   return (
     <>
       <section className="welcome-section">
@@ -22,7 +53,6 @@ function HomePage() {
       <button
         className="duo-card duo-card-button"
         onClick={() => setActivePage('space')}
-        disabled={accountStatus === 'no_partner'}
       >
         {spaceCoverImage && (
           <img
@@ -54,41 +84,25 @@ function HomePage() {
         <h2 className="section-heading">امروز چیکار کنیم؟</h2>
 
         <div className="quick-actions">
-          <button
-            className="action-card"
-            onClick={() => setActivePage('games')}
-            disabled={accountStatus === 'no_partner'}
-          >
+          <button className="action-card" onClick={() => setActivePage('games')}>
             <span className="action-icon">🎮</span>
             <strong>بازی دونفره</strong>
             <span>یه رقابت دوستانه!</span>
           </button>
 
-          <button
-            className="action-card"
-            onClick={() => setActivePage('watch')}
-            disabled={accountStatus === 'no_partner'}
-          >
+          <button className="action-card" onClick={() => setActivePage('watch')}>
             <span className="action-icon">🎬</span>
             <strong>با هم تماشا کنیم</strong>
             <span>وقت فیلم دیدنه.</span>
           </button>
 
-          <button
-            className="action-card"
-            onClick={() => setActivePage('memories')}
-            disabled={accountStatus === 'no_partner'}
-          >
+          <button className="action-card" onClick={() => setActivePage('memories')}>
             <span className="action-icon">📸</span>
             <strong>خاطرات ما</strong>
             <span>لحظه‌هامون رو ثبت کنیم.</span>
           </button>
 
-          <button
-            className="action-card"
-            onClick={() => setActivePage('chat')}
-            disabled={accountStatus === 'no_partner'}
-          >
+          <button className="action-card" onClick={() => setActivePage('chat')}>
             <span className="action-icon">💬</span>
             <strong>گفت‌وگو</strong>
             <span>حرف‌های دونفره.</span>
