@@ -1,6 +1,8 @@
 
+import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { getDaysTogether } from '../../utils/date.js'
+import { createInvitation } from '../../services/invitations/invitationService.js'
 
 function HomePage() {
   const {
@@ -13,7 +15,46 @@ function HomePage() {
     memories,
   } = useOutletContext()
 
-  if (accountStatus === 'no_partner') {
+  const [invitationLink, setInvitationLink] = useState('')
+  const [isCreatingInvitation, setIsCreatingInvitation] = useState(false)
+  const [invitationMessage, setInvitationMessage] = useState('')
+
+  async function handleCreateInvitation() {
+    setIsCreatingInvitation(true)
+    setInvitationMessage('')
+
+    try {
+      const token = await createInvitation()
+
+      if (!token || typeof token !== 'string') {
+        throw new Error('توکن دعوت‌نامه دریافت نشد.')
+      }
+
+      const link = `${window.location.origin}${window.location.pathname}#/invite/${token}`
+
+      setInvitationLink(link)
+      setInvitationMessage('دعوت‌نامه ساخته شد! لینک رو برای پارتنرت بفرست ♡')
+    } catch (error) {
+      setInvitationMessage(
+        error.message || 'ساخت دعوت‌نامه ناموفق بود.'
+      )
+    } finally {
+      setIsCreatingInvitation(false)
+    }
+  }
+
+  async function handleCopyInvitation() {
+    try {
+      await navigator.clipboard.writeText(invitationLink)
+      setInvitationMessage('لینک دعوت کپی شد! ♡')
+    } catch {
+      setInvitationMessage(
+        'کپی خودکار انجام نشد؛ لینک رو دستی کپی کن.'
+      )
+    }
+  }
+
+  if (accountStatus === 'new' || accountStatus === 'no_partner') {
     return (
       <>
         <section className="welcome-section">
@@ -31,13 +72,40 @@ function HomePage() {
             خاطراتتون رو ثبت کنید و لحظه‌های دونفره داشته باشید.
           </p>
 
-          <button
-            className="memory-submit invite-home-button"
-            type="button"
-            onClick={() => setActivePage('invite')}
-          >
-            دعوت از پارتنر ♡
-          </button>
+          {!invitationLink ? (
+            <button
+              className="memory-submit invite-home-button"
+              type="button"
+              onClick={handleCreateInvitation}
+              disabled={isCreatingInvitation}
+            >
+              {isCreatingInvitation
+                ? 'در حال ساخت دعوت‌نامه...'
+                : 'ساخت لینک دعوت ♡'}
+            </button>
+          ) : (
+            <>
+              <input
+                className="invite-link-input"
+                type="text"
+                value={invitationLink}
+                readOnly
+                onFocus={(event) => event.target.select()}
+              />
+
+              <button
+                className="memory-submit invite-home-button"
+                type="button"
+                onClick={handleCopyInvitation}
+              >
+                کپی لینک دعوت ♡
+              </button>
+            </>
+          )}
+
+          {invitationMessage && (
+            <p role="status">{invitationMessage}</p>
+          )}
         </section>
       </>
     )
